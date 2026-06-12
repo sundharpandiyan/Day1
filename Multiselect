@@ -1,0 +1,32 @@
+package autopracticebasics;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class MultiSelect1 {
+
+	public static void main(String[] args) {
+		String webUrl=
+				"https://www.hyrtutorials.com/p/html-dropdown-elements-practice.html";
+				WebDriver driver = new EdgeDriver();
+				driver.get(webUrl);
+				WebElement dropdown = driver.findElement(By.id("ide"));
+			    Select select = new Select(dropdown);
+			    select.selectByValue("ec");
+			    select.selectByValue("ij");
+			    select.selectByValue("vs");
+			    select.selectByValue("nb");
+			    List<WebElement>list=select.getAllSelectedOptions();
+			    for(WebElement li:list) {
+			    	System.out.println(li.getText());
+			    }
+				
+
+	}
+
+}
